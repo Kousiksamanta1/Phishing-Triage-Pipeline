@@ -1,0 +1,22 @@
+From: "Microsoft Security" <alerts@example.com>
+Return-Path: <bounce@example.net>
+To: analyst@example.org
+Subject: Suspicious sign-in attempt detected
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="MAILBOUNDARY001"
+
+--MAILBOUNDARY001
+Content-Type: text/plain; charset="utf-8"
+
+We detected a suspicious sign-in attempt on your account.
+Please review immediately:
+https://example.com/reset
+http://example.net/session
+
+--MAILBOUNDARY001
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice.txt"
+
+U2FtcGxlIGF0dGFjaG1lbnQgY29udGVudAo=
+--MAILBOUNDARY001--
