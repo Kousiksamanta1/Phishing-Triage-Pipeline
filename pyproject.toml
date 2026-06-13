@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phishing-triage-pipeline"
+version = "1.0.0"
+description = "Desktop and CLI phishing email triage with IOC extraction and threat enrichment"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kousik Kumar Samanta" }]
+keywords = ["phishing", "email-security", "threat-intelligence", "soc"]
+dependencies = [
+    "requests>=2.32,<3",
+]
+
+[project.scripts]
+phishing-triage = "phishing_triage_pipeline:main"
+phishing-triage-gui = "phishing_triage_gui:main"
+
+[project.urls]
+Homepage = "https://github.com/Kousiksamanta1/Phishing-Triage-Pipeline"
+Repository = "https://github.com/Kousiksamanta1/Phishing-Triage-Pipeline.git"
+Issues = "https://github.com/Kousiksamanta1/Phishing-Triage-Pipeline/issues"
+
+[tool.setuptools]
+py-modules = ["phishing_triage_pipeline", "phishing_triage_gui"]
+

@@ -1,4 +1,13 @@
+<p align="center">
+  <img src="docs/social-preview.png" alt="Phishing Triage Pipeline social preview" width="100%" />
+</p>
+
 # Phishing Triage Pipeline
+
+[![CI](https://github.com/Kousiksamanta1/Phishing-Triage-Pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Kousiksamanta1/Phishing-Triage-Pipeline/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2cff88.svg)](LICENSE)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Operator_Archive-66e3ff)](https://kousiksamanta1.github.io/PORTFOLIO/)
 
 Phishing Triage Pipeline is a Python tool for reviewing suspicious `.eml` files. It extracts sender details, URLs, and attachments, enriches those artifacts with VirusTotal and Urlscan, defangs links for safer handling, and renders the results in either a Tkinter GUI or a CLI report.
 
@@ -35,9 +44,14 @@ Both entrypoints use the same parsing and enrichment logic.
 
 ```text
 Phishing Triage Pipeline/
+├── .github/workflows/ci.yml
+├── docs/social-preview.png
 ├── phishing_triage_gui.py
 ├── phishing_triage_pipeline.py
+├── pyproject.toml
+├── requirements.txt
 ├── sample_phishing.eml
+├── tests/
 └── README.md
 ```
 
@@ -48,10 +62,13 @@ Phishing Triage Pipeline/
 - Tkinter for the GUI
 - Internet access for live enrichment
 
-Install the dependency with:
+Create an environment and install the project:
 
 ```bash
-pip install requests
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e .
 ```
 
 To confirm Tkinter is available:
@@ -91,19 +108,19 @@ From the project directory:
 
 ```bash
 cd "/path/to/Phishing Triage Pipeline"
-pip install requests
+source .venv/bin/activate
 ```
 
 Run the GUI:
 
 ```bash
-python3 phishing_triage_gui.py
+phishing-triage-gui
 ```
 
 Run the CLI:
 
 ```bash
-python3 phishing_triage_pipeline.py /path/to/email.eml
+phishing-triage /path/to/email.eml
 ```
 
 Run the sample file with the CLI:
@@ -190,4 +207,26 @@ The report still renders when common issues occur, including:
 - sandbox or YARA integration
 - HTML or PDF reporting
 - Docker packaging
-- unit tests with mocked API responses
+
+## Testing
+
+The unit suite covers core parsing, URL handling, attachment hashing, and
+enrichment-result normalization without making live API requests.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Contributing
+
+Use sanitized sample emails and never commit real credentials or sensitive
+message content. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development
+workflow.
+
+## Security
+
+Report security-sensitive findings according to [SECURITY.md](SECURITY.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

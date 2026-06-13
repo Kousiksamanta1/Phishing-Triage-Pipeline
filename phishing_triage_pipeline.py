@@ -75,7 +75,11 @@ def safe_get(obj: dict[str, Any], *keys: str, default: Any = None) -> Any:
 
 def extract_urls_from_text(text: str) -> list[str]:
     """Extract unique HTTP and HTTPS URLs from text."""
-    return sorted(set(URL_REGEX.findall(text or "")))
+    urls = {
+        match.rstrip(".,;:!?")
+        for match in URL_REGEX.findall(text or "")
+    }
+    return sorted(url for url in urls if url)
 
 
 def parse_email(eml_path: Path) -> tuple[str, str, list[str], list[AttachmentInfo]]:
